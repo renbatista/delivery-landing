@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brava Burger | Cardápio Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topo">
+        <div class="container">
+            <a href="#" class="logo"><i class="fa-solid fa-burger"></i> BRAVA BURGER</a>
+            <button id="btn-abrir-carrinho" class="btn-carrinho">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Carrinho (<span id="contador-carrinho">0</span>)</span>
+            </button>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="container">
+            <span class="badge-entrega">
+            <i class="fa-solid fa-motorcycle"></i> Entrega grátis acima de R$60   
+            </span>
+            <h1>O verdadeiro smash artesanal na brasa</h1>
+            <p>Escolha seus lanches favoritos, monte seu pedido e receba quentinho no conforto de casa!</p>
+        </div>
+    </section>
+    <main class="container cardapio">
+        <div class="filtros">
+            <button class="btn-filtro ativo" data-categoria="todos">Todos</button>
+            <button class="btn-filtro" data-categoria="burgers">Burgers</button>
+            <button class="btn-filtro" data-categoria="porcoes">Porções</button>
+            <button class="btn-filtro" data-categoria="bebidas">Bebidas</button>
+        </div>
+        <div class="lista-produtos">
+            <article class="card-produto" data-categoria="burgers">
+                <div class="info-produto">
+                    <h3>Brava Clássico</h3>
+                    <p>Pão brioche, blend 160g, queijo cheddar fatiado e molho especial da casa</p>
+                </div>
+                <div class="rodape-produto">
+                    <span class="preco">R$ 32,00</span>
+                    <button class="btn-adicionar" data-nome="Brava Clássico" data-preco="32.00">
+                        <i class="fa-solid fa-plus"></i>Adicionar
+                    </button>
+                </div>
+            </article>
+            <article class="card-produto" data-categoria="burgers">
+                <div class="info-produto">
+                    <h3>Brava Bacon</h3>
+                    <p>Pão australiano, blend 160g, queijo cheddar fatiado, 3 tiras de bacon e molho barbecue</p>
+                </div>
+                <div class="rodape-produto">
+                    <span class="preco">R$ 36,00</span>
+                    <button class="btn-adicionar" data-nome="Brava Bacon" data-preco="36.00">
+                        <i class="fa-solid fa-plus"></i>Adicionar
+                    </button>
+                </div>
+            </article>
+            <article class="card-produto" data-categoria="porcoes">
+                <div class="info-produto">
+                    <h3>Brava Batata</h3>
+                    <p>300g de batata palito</p>
+                </div>
+                <div class="rodape-produto">
+                    <span class="preco">R$ 15,00</span>
+                    <button class="btn-adicionar" data-nome="Brava Batata" data-preco="15.00">
+                        <i class="fa-solid fa-plus"></i>Adicionar
+                    </button>
+                </div>
+            </article>
+            <article class="card-produto" data-categoria="porcoes">
+                <div class="info-produto">
+                    <h3>Brava Batata Cheddar</h3>
+                    <p>300g de batata palito com cheddar e farofa de bacon</p>
+                </div>
+                <div class="rodape-produto">
+                    <span class="preco">R$ 25,00</span>
+                    <button class="btn-adicionar" data-nome="Brava Batata Cheddar" data-preco="25.00">
+                        <i class="fa-solid fa-plus"></i>Adicionar
+                    </button>
+                </div>
+            </article>
+            <article class="card-produto" data-categoria="bebidas">
+                <div class="info-produto">
+                    <h3>Coca-Cola</h3>
+                    <p>350ml lata</p>
+                </div>
+                <div class="rodape-produto">
+                    <span class="preco">R$ 8,00</span>
+                    <button class="btn-adicionar" data-nome="Coca-Cola" data-preco="8.00">
+                        <i class="fa-solid fa-plus"></i>Adicionar
+                    </button>
+                </div>
+            </article>
+            <article class="card-produto" data-categoria="bebidas">
+                <div class="info-produto">
+                    <h3>Guaraná Antartica</h3>
+                    <p>350ml lata</p>
+                </div>
+                <div class="rodape-produto">
+                    <span class="preco">R$ 8,00</span>
+                    <button class="btn-adicionar" data-nome="Guaraná Antartica" data-preco="8.00">
+                        <i class="fa-solid fa-plus"></i>Adicionar
+                    </button>
+                </div>
+            </article>
+        </div>
+    </main>
+    <footer class="rodape">
+        <div class="container">
+            <p>© 2026 Brava Burger | Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    
+    <div id="overlay-carrinho" class="overlay"></div>
+
+    <aside id="carrinho-lateral" class="carrinho-lateral">
+        <div class="carrinho-topo">
+            <h2>Seu Pedido</h2>
+            <button id="btn-fechar-carrinho" class="btn-fechar" aria-label="Fechar carrinho">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="itens-carrinho" class="itens-carrinho">
+            <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+        </div>
+
+        <div class="carrinho-rodape">
+            <div class="linha-total">
+                <span>Total</span>
+                <strong id="valor-total">R$ 0,00</strong>
+            </div>
+
+            <label for="forma-pagamento">Forma de pagamento:</label>
+            <select id="forma-pagamento">
+                <option value="PIX">PIX</option>
+                <option value="Cartão (Maquininha)">Cartão (Maquininha)</option>
+                <option value="Dinheiro">Dinheiro</option>
+            </select>
+
+            <label for="endereco-entrega">Endereço de entrega:</label>
+            <input type="text" id="endereco-entrega" placeholder="Rua, número e bairro">
+
+            <button id="btn-finalizar-pedido" class="btn-finalizar">
+                <i class="fa-brands fa-whatsapp"></i> Finalizar Pedido
+            </button>
+        </div>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>
