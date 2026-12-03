@@ -108,15 +108,23 @@ function removerItem(index){
 }
 
 const btnFinalizar = document.getElementById('btn-finalizar-pedido');
+const inputNome = document.getElementById('nome-cliente');
 const selectPagamento = document.getElementById('forma-pagamento');
 const inputEndereco = document.getElementById('endereco-entrega');
 
 btnFinalizar.addEventListener('click', () =>{
+    const nomeCliente = inputNome.value.trim();
     const endereco = inputEndereco.value.trim();
     const pagamento = selectPagamento.value;
 
     if(carrinho.length === 0){
         alert('Seu carrinho está vazio! Adicione pelo menos um item');
+        return;
+    }
+
+    if (nomeCliente === '') {
+        alert('Por favor, informe seu nome.');
+        inputNome.focus();
         return;
     }
 
@@ -133,6 +141,7 @@ btnFinalizar.addEventListener('click', () =>{
         mensagem += `. ${item.quantidade}x ${item.nome} - R$ ${subtotal}\n`;
     });
 
+    mensagem += `\n*Cliente:* ${nomeCliente}`;
     mensagem += `\n*Total:* ${valorTotalElemento.textContent}`;
     mensagem += `\n*Pagamento:* ${pagamento}`;
     mensagem += `\n*Endereço:* ${endereco}`;
